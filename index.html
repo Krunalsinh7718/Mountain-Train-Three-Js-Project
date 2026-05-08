@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Train Mountain</title>
+    <style>
+      body { margin: 0; }
+      .hotspot {
+         width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    border: 2px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s;
+    }
+
+    .hotspot:hover {
+      transform: scale(1.2);
+      & + .label{
+         scale: 1;
+        opacity: 1;
+      }
+    }
+
+    .label {
+      color: white;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 14px;
+      white-space: nowrap;
+      position: absolute;
+      left: 145%;
+      top: 1px;
+      pointer-events: none;
+      scale: 0;
+      opacity: 0;
+      transform-origin: left center;
+      transition: 300ms;
+    }
+
+    .hotspot-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+  </head>
+  <body>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

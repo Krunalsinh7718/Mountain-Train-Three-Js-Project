@@ -1,0 +1,23 @@
+{
+  "name": "mountain-train",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vercel --prod"
+  },
+  "devDependencies": {
+    "lil-gui": "^0.21.0",
+    "vite": "^8.0.10"
+  },
+  "dependencies": {
+    "cannon-es": "^0.20.0",
+    "gsap": "^3.15.0",
+    "three": "^0.184.0",
+    "vercel": "^53.2.0",
+    "vite-plugin-glsl": "^1.6.0"
+  }
+}
