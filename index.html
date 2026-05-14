@@ -60,27 +60,41 @@
       justify-content: center;
       z-index: 1;
     }
-    .loader.hide{
-      display: none;
+     .hotspot-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .loading{
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: 150ms;
+    }
+    .loading.hide{
+      opacity: 0;
       pointer-events: none;
     }
-    .count{
-      font-size: 40px;
-      font-weight: bolder;
+    .count-text{
+      text-align: center;
+      font-size: 50px;
+      font-weight: bold;
       color: #fff;
     }
-    .progress{
-      margin-top: 15px;
-      width: 100%;
+    .slider{
       height: 2px;
       width: 100%;
       background-color: #fff;
     }
-    .progress-fill{
+    .slider-progress{
       height: 100%;
-      width: 50%;
-      background: #ffee00;
+      background-color: skyblue;
     }
+    
     </style>
     <script type="importmap">
         {
@@ -92,11 +106,13 @@
     </script>
   </head>
   <body>
-    <div class="loader">
-        <span class="count">0</span>
-      <div class="progress">
-        <div class="progress-fill"></div>
+    <div class="loading">
+      <div class="count-text">
+        <span class="count">0</span>%
       </div>
+      <span class="slider">
+        <div class="slider-progress"></div>
+      </span>
     </div>
     <script type="module" src="./src/main.js"></script>
   </body>

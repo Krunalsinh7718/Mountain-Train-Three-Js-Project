@@ -11,6 +11,9 @@ import { blenderToThree, getMeshesByName } from "./common/utilityFunctions";
 /*=============================================
 =            common variables            =
 =============================================*/
+const loading = document.querySelector(".loading");
+const sliderCount = document.querySelector(".count");
+const sliderProgress = document.querySelector(".slider-progress");
 const parameters = {
   canvasWidth: window.innerWidth,
   canvasHeight: window.innerHeight,
@@ -72,7 +75,13 @@ lodingManager.onLoad = () => {
   pushModels();
 };
 lodingManager.onProgress = (url, itemsLoaded, itemsTotal) => {
+  const percent = (itemsLoaded * 100) / itemsTotal;
   console.log(`Loading file: ${url}. Loaded ${itemsLoaded} of ${itemsTotal} files.`);
+  sliderCount.innerHTML = Math.floor(percent);
+  sliderProgress.style.width = `${percent}%`;
+  if(percent === 100){
+    loading.classList.add("hide");
+  }
 };
 lodingManager.onError = (url) => {
   console.error(`There was an error loading ${url}`);
